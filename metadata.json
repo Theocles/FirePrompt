@@ -1,0 +1,6 @@
+{
+  "name": "Promptcraft",
+  "description": "An artistic prompt-crafting studio that guides you through a brief conversation to sculpt custom, high-impact prompts tailored for ChatGPT, Gemini, Claude, Meta AI, and more.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

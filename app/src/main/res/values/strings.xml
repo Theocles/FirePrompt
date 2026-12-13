@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Promptcraft</string>
+    <string name="tagline_hero">Turn every prompt into an art form</string>
+    <string name="subtitle_hero">Converse briefly to clarify your vision, then forge precision prompts tuned for each AI.</string>
+    <string name="nav_atelier">Atelier</string>
+    <string name="nav_sculpt">Studio</string>
+    <string name="nav_vault">Vault</string>
+    <string name="nav_codex">Codex</string>
+    <string name="ai_notice_banner">Preview Studio Mode — Live Gemini crafting requires Firebase. Sample tailored prompts are generated locally.</string>
+    <string name="section_choose_ai">Choose Your Instrument</string>
+    <string name="section_quick_sparks">Craft Starters</string>
+    <string name="action_start_session">Begin Sculpting</string>
+    <string name="action_forge_prompt">Forge Master Prompt</string>
+    <string name="action_copy_prompt">Copy Prompt</string>
+    <string name="action_share_prompt">Share</string>
+    <string name="action_save_vault">Save to Vault</string>
+    <string name="action_saved_vault">Saved in Vault</string>
+    <string name="action_remix">Remix in Studio</string>
+    <string name="action_new_session">New Session</string>
+    <string name="hint_goal_input">What do you want the AI to help you achieve?</string>
+    <string name="hint_chat_reply">Add your nuance, context, or answer…</string>
+    <string name="vault_empty_title">Your Atelier Vault Awaits</string>
+    <string name="vault_empty_body">Sculpt a prompt in the Studio and archive your finest creations here for instant reuse and cross-AI adaptation.</string>
+    <string name="codex_title">The Art of the Prompt</string>
+    <string name="codex_subtitle">Master the distinct dialect and architecture each AI responds to best.</string>
+    <string name="toast_copied">Master prompt copied to clipboard</string>
+    <string name="toast_saved">Archived to your Prompt Vault</string>
+    <string name="toast_deleted">Removed from Vault</string>
+</resources>

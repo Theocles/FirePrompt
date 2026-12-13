@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "SavedPrompt": {
+      "title": "SavedPrompt",
+      "description": "A sculpted master prompt archived in a user's personal Cloud Prompt Vault.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID of the prompt owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Concise title of the crafted prompt (1-140 chars)."
+        },
+        "targetPlatformId": {
+          "type": "string",
+          "enum": ["chatgpt", "gemini", "claude", "meta_ai", "midjourney", "perplexity", "ai_studio"],
+          "description": "Target AI platform identifier."
+        },
+        "goalSummary": {
+          "type": "string",
+          "description": "User's core intent summary from the sculpting session (1-1000 chars)."
+        },
+        "craftedPrompt": {
+          "type": "string",
+          "description": "The final sculpted master prompt blueprint (1-12000 chars)."
+        },
+        "artisanNotes": {
+          "type": "array",
+          "description": "Explanation bullets highlighting why this prompt architecture works (max 10 items)."
+        },
+        "techniquesUsed": {
+          "type": "array",
+          "description": "Prompt engineering techniques applied (max 15 items)."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the user starred this prompt."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation; immutable."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on create and update."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "targetPlatformId",
+        "goalSummary",
+        "craftedPrompt",
+        "artisanNotes",
+        "techniquesUsed",
+        "favorite",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/prompts/{promptId}": {
+      "schema": { "$ref": "#/entities/SavedPrompt" },
+      "description": "User-isolated subcollection storing each user's sculpted master prompts."
+    }
+  }
+}

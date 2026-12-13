@@ -1,0 +1,119 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidPlatformId(platformId) {
+      return platformId is string &&
+        platformId in ['chatgpt', 'gemini', 'claude', 'meta_ai', 'midjourney', 'perplexity', 'ai_studio'];
+    }
+
+    function isValidPrompt(data, userId) {
+      return data.keys().hasAll([
+          'userId',
+          'title',
+          'targetPlatformId',
+          'goalSummary',
+          'craftedPrompt',
+          'artisanNotes',
+          'techniquesUsed',
+          'favorite',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId',
+          'title',
+          'targetPlatformId',
+          'goalSummary',
+          'craftedPrompt',
+          'artisanNotes',
+          'techniquesUsed',
+          'favorite',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.userId is string &&
+        data.userId.size() >= 1 &&
+        data.userId.size() <= 128 &&
+        data.userId == request.auth.uid &&
+        data.userId == userId &&
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 140 &&
+        isValidPlatformId(data.targetPlatformId) &&
+        data.goalSummary is string &&
+        data.goalSummary.size() >= 1 &&
+        data.goalSummary.size() <= 1000 &&
+        data.craftedPrompt is string &&
+        data.craftedPrompt.size() >= 1 &&
+        data.craftedPrompt.size() <= 12000 &&
+        data.artisanNotes is list &&
+        data.artisanNotes.size() <= 10 &&
+        (data.artisanNotes.size() == 0 || (data.artisanNotes[0] is string && data.artisanNotes[0].size() <= 500)) &&
+        data.techniquesUsed is list &&
+        data.techniquesUsed.size() <= 15 &&
+        (data.techniquesUsed.size() == 0 || (data.techniquesUsed[0] is string && data.techniquesUsed[0].size() <= 100)) &&
+        data.favorite is bool &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/prompts/{promptId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(promptId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(promptId) &&
+        isValidPrompt(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(promptId) &&
+        isValidPrompt(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          // Action 1: Toggle favorite status
+          incoming().diff(existing()).affectedKeys().hasOnly(['favorite', 'updatedAt']) ||
+          // Action 2: Update sculpted prompt content
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title',
+            'targetPlatformId',
+            'goalSummary',
+            'craftedPrompt',
+            'artisanNotes',
+            'techniquesUsed',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isOwner(userId) && isValidId(promptId);
+    }
+  }
+}
